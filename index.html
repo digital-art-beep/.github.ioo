@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>嘻哈 - 个人主页</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">嘻哈</a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#about" class="nav-link">关于我</a></li>
+        <li><a href="#courses" class="nav-link">主修课程</a></li>
+        <li><a href="#stats" class="nav-link">学习数据</a></li>
+        <li><a href="#contact" class="nav-link">联系方式</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+  <header id="hero" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <p class="hero-tag">郑州信息科技职业学院 · 信息安全技术应用专业</p>
+      <h1 class="hero-name">嘻哈</h1>
+      <p class="hero-desc">大二在读，学习网络安全与 Web 防护，关注漏洞挖掘与系统加固</p>
+      <div class="hero-btns">
+        <a href="#courses" class="btn btn-primary">查看主修课程</a>
+        <a href="#contact" class="btn btn-ghost">联系我</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="about" class="section reveal">
+      <h2 class="section-title">关于我</h2>
+    
+      <div class="about-card">
+        <div class="about-text">
+          <p>我是郑州信息科技职业学院信息工程与人工智能学院信息安全技术应用专业的一名大二学生，目前主要学习网络安全、Web 开发与操作系统基础。平时喜欢动手做实验，把课堂上学到的知识用到脚本编写、漏洞练习和页面开发当中。</p>
+          <p>后续我计划在 Web 安全与系统加固方向继续深入，多积累项目实践，逐步提升排查问题和防护加固的能力。</p>
+        </div>
+      </div>
+    </section>
+    
+    <section id="courses" class="section reveal">
+      <h2 class="section-title">主修课程</h2>
+      <div class="course-grid">
+        <div class="course-card card-1">
+          <div class="course-num">01</div>
+          <h3>Python 程序设计</h3>
+          <p>学习基础语法、数据结构与脚本编写，通过小案例培养用代码整理信息、解决实际问题的能力。</p>
+        </div>
+        <div class="course-card card-2">
+          <div class="course-num">02</div>
+          <h3>Web 开发基础</h3>
+          <p>掌握 HTML、CSS 与 JavaScript 的页面搭建，理解前端交互逻辑、页面渲染与常见页面结构。</p>
+        </div>
+        <div class="course-card card-3">
+          <div class="course-num">03</div>
+          <h3>Linux 与网络安全</h3>
+          <p>认识操作系统基础、网络配置与常见安全防护，了解入侵检测、权限管理与系统加固的基本思路。</p>
+        </div>
+      </div>
+    </section>
+    <section id="stats" class="section reveal">
+      <h2 class="section-title">学习数据</h2>
+      <div class="stats-grid">
+        <div class="stat-item bg-1">
+          <div class="stat-num">2</div>
+          <div class="stat-label">在校年数</div>
+        </div>
+        <div class="stat-item bg-2">
+          <div class="stat-num">6</div>
+          <div class="stat-label">主修课程</div>
+        </div>
+        <div class="stat-item bg-3">
+          <div class="stat-num">8</div>
+          <div class="stat-label">实践项目</div>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="section reveal">
+      <h2 class="section-title">联系方式</h2>
+      <div class="contact-box">
+        <p>如有课程交流、项目合作或技术问题，欢迎通过邮箱与我联系。</p>
+        <a class="contact-mail" href="mailto:liming@example.edu">liming@example.edu</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>© 2026 嘻哈 · 郑州信息科技职业学院</p>
+  </footer>
+  <button class="back-to-top" id="backToTop" aria-label="回到顶部">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 19V5"></path>
+      <path d="M5 12L12 5L19 12"></path>
+    </svg>
+  </button>
+  <script src="script.js"></script>
+  <canvas id="bubbleCanvas" style="position:fixed;top:0;left:0;pointer-events:none;z-index:9999;"></canvas>
+<script>
+const canvas = document.getElementById('bubbleCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let bubbles = [];
+window.addEventListener('resize', ()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+})
+function drawBubble(x,y,r,alpha){
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.strokeStyle="#88e8ff";
+  ctx.lineWidth=2;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x-r*0.35,y-r*0.35,r*0.15,0,Math.PI*2);
+  ctx.fillStyle="#ffffff";
+  ctx.fill();
+  ctx.restore();
+}
+document.addEventListener('mousemove',(e)=>{
+  bubbles.push({
+    x:e.clientX,
+    y:e.clientY,
+    size:Math.random()*12+6,
+    alpha:0.85,
+    speedY:-1-Math.random()*2,
+    decay:0.012+Math.random()*0.008
+  })
+})
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=bubbles.length-1;i>=0;i--){
+    const b=bubbles[i];
+    drawBubble(b.x,b.y,b.size,b.alpha);
+    b.y += b.speedY;
+    b.alpha -= b.decay;
+    if(b.alpha <= 0) bubbles.splice(i,1);
+  }
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
+
+
